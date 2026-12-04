@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TCR · Trabalhando com Robôs</title>
+<meta name="description" content="Empresas de inteligência artificial pagam pessoas para gravar tarefas do dia a dia com o celular preso na cabeça. No TCR você aprende, em 9 aulas curtas, onde se cadastrar, como gravar vídeos aprovados e como receber.">
+<link rel="canonical" href="https://www.trabalhandocomrobo.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.trabalhandocomrobo.com.br/">
+<meta property="og:image" content="https://www.trabalhandocomrobo.com.br/tcr/lavando-louca.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="654">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="TCR · Trabalhando com Robôs">
+<meta property="og:description" content="Aprenda a trabalhar treinando robôs, gravando a sua rotina. 9 aulas curtas, do cadastro ao primeiro pagamento.">
+<meta name="theme-color" content="#F2F0EA">
+<link rel="icon" type="image/svg+xml" href="/tcr/favicon.svg">
+<link rel="apple-touch-icon" href="/tcr/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<!--
+  PÁGINA DE VENDA DO TCR · TRABALHANDO COM ROBÔS (treinamento do Luigi com a Camila, dez/2026)
+  Só a página de venda: o botão leva para o checkout da Kiwify, e a área de membros, o acesso e os
+  e-mails ficam todos lá.
+  1. Link da Kiwify, preço e vídeo de vendas: bloco CONFIG no final deste arquivo.
+  2. Foto do Luigi: tcr/luigi.jpg (quadrada). Sem o arquivo, aparece a inicial "L".
+  3. Textos: edite direto no HTML abaixo. Não prometa valor de ganho (a Kiwify e os anúncios barram).
+-->
+<style>
+:root {
+  --papel: #F2F0EA;
+  --papel-2: #E8E5DC;
+  --papel-claro: #FAF9F5;
+  --tinta: #121416;
+  --tinta-2: #2A2D31;
+  --suave: #5B5F64;
+  --linha: rgba(18, 20, 22, 0.14);
+  --laranja: #FF5A1F;
+  --laranja-texto: #C2410C;
+  --laranja-fundo: #FFE6DA;
+  --escuro-texto: #F2F0EA;
+  --escuro-suave: #A9ACB0;
+  --escuro-linha: rgba(242, 240, 234, 0.16);
+  --fonte: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--fonte); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+p { margin: 0; }
+.container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 720px) { .container { padding: 0 32px; } }
+
+.rotulo { font-family: var(--fonte-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
+.rotulo b { color: var(--laranja-texto); font-weight: 600; margin-right: 8px; }
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 24px;
+  border: 0; border-radius: 999px; background: var(--tinta); color: var(--papel); font: inherit; font-weight: 700;
+  font-size: 16px; text-decoration: none; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+}
+.botao:hover { transform: translateY(-1px); }
+.botao:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
+.botao--laranja { background: var(--laranja); color: var(--tinta); }
+.botao--laranja:hover { background: #FF6E39; }
+.botao--grande { min-height: 60px; padding: 16px 30px; font-size: 18px; }
+.botao--cheio { width: 100%; }
+.seta { font-size: 1.15em; line-height: 1; }
+
+/* ── Topo */
+.topo { position: sticky; top: 0; z-index: 10; background: rgba(242, 240, 234, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
+.topo__linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.marca svg { width: 34px; height: 34px; flex: none; }
+.marca__sigla { font-weight: 900; font-stretch: 125%; font-size: 20px; letter-spacing: 0.01em; }
+.marca__nome { display: none; font-size: 14px; color: var(--suave); padding-left: 10px; border-left: 1px solid var(--linha); }
+@media (min-width: 560px) { .marca__nome { display: inline; } }
+.topo .botao { min-height: 42px; padding: 10px 18px; font-size: 15px; }
+
+/* ── Primeira dobra */
+.hero { padding: 36px 0 56px; }
+.hero__grade { display: grid; gap: 36px; }
+.hero__texto { display: grid; gap: 22px; justify-items: start; align-content: start; }
+.hero h1 { font-size: clamp(40px, 9.4vw, 76px); max-width: 14ch; }
+.hero h1 em { font-style: normal; color: var(--laranja-texto); }
+.hero__lead { font-size: 18px; color: var(--tinta-2); max-width: 46ch; }
+.nota { font-family: var(--fonte-mono); font-weight: 500; font-size: 12.5px; color: var(--suave); }
+@media (min-width: 940px) {
+  .hero { padding: 64px 0 88px; }
+  .hero__grade { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(48px, 5.4vw, 68px); max-width: 15ch; }
+  .hero__lead { font-size: 19px; }
+}
+
+/* Visor de câmera: a foto em primeira pessoa com cara de gravação */
+.visor { position: relative; margin: 0; border-radius: 18px; overflow: hidden; background: var(--tinta); aspect-ratio: 1200 / 654; box-shadow: 0 30px 60px -36px rgba(18, 20, 22, 0.6); }
+.visor img { width: 100%; height: 100%; object-fit: cover; }
+.visor::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.55) 100%); pointer-events: none; }
+.visor::after {
+  content: ""; position: absolute; inset: 14px; pointer-events: none;
+  --c: rgba(255, 255, 255, 0.9);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 2px 26px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 2px 26px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px 26px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 26px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px 26px no-repeat;
+}
+.visor__rec, .visor__tempo, .visor__legenda { position: absolute; z-index: 1; font-family: var(--fonte-mono); font-weight: 600; color: #fff; font-size: 12px; letter-spacing: 0.06em; text-shadow: 0 1px 6px rgba(0,0,0,0.5); }
+.visor__rec { top: 26px; left: 30px; display: inline-flex; align-items: center; gap: 8px; }
+.visor__rec i { width: 10px; height: 10px; border-radius: 50%; background: var(--laranja); box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.3); animation: piscar 1.2s steps(2, start) infinite; }
+.visor__tempo { top: 26px; right: 30px; font-variant-numeric: tabular-nums; }
+.visor__legenda { left: 30px; right: 30px; bottom: 24px; font-weight: 500; font-size: 12.5px; letter-spacing: 0.02em; }
+@keyframes piscar { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .visor__rec i { animation: none; } }
+@media (max-width: 420px) { .visor::after { inset: 10px; } .visor__rec { top: 18px; left: 20px; } .visor__tempo { top: 18px; right: 20px; } .visor__legenda { left: 20px; bottom: 16px; font-size: 11px; } }
+
+/* Vídeo de vendas (quando houver, no lugar do visor) */
+.video { position: relative; border-radius: 18px; overflow: hidden; background: var(--tinta); aspect-ratio: 16 / 9; }
+.video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video--em-pe { aspect-ratio: 9 / 16; max-width: 360px; justify-self: center; width: 100%; }
+
+/* ── Seções */
+.secao { padding: 64px 0; border-top: 1px solid var(--linha); }
+@media (min-width: 940px) { .secao { padding: 96px 0; } }
+.secao__topo { display: grid; gap: 16px; max-width: 760px; margin-bottom: 40px; }
+.secao__topo h2 { font-size: clamp(32px, 6vw, 54px); }
+.secao__topo p { color: var(--suave); font-size: 18px; max-width: 56ch; }
+
+/* Como funciona: três passos com foto */
+.passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; counter-reset: passo; }
+.passo { display: grid; gap: 16px; align-content: start; }
+.passo__foto { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1200 / 654; background: var(--papel-2); }
+.passo__foto img { width: 100%; height: 100%; object-fit: cover; }
+.passo__foto span { position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(18, 20, 22, 0.78); color: #fff; font-family: var(--fonte-mono); font-size: 11.5px; font-weight: 500; }
+.passo__numero { font-family: var(--fonte-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; color: var(--laranja-texto); }
+.passo h3 { font-size: 26px; font-stretch: 112%; }
+.passo p { color: var(--suave); }
+@media (min-width: 860px) { .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+.destaque { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; }
+.destaque span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--papel-claro); border: 1px solid var(--linha); font-weight: 600; font-size: 15px; }
+.destaque svg { color: var(--laranja-texto); flex: none; }
+
+/* O que você aprende: os 4 módulos */
+.modulos { display: grid; gap: 16px; }
+.modulo { background: var(--papel-claro); border: 1px solid var(--linha); border-radius: 18px; padding: 24px 22px 10px; }
+.modulo__cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--linha); }
+.modulo h3 { font-size: 28px; font-stretch: 112%; }
+.modulo ol { list-style: none; margin: 0; padding: 0; }
+.modulo li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--linha); font-size: 16px; line-height: 1.4; }
+.modulo li:last-child { border-bottom: 0; }
+.modulo__aula { font-family: var(--fonte-mono); font-weight: 600; font-size: 12.5px; color: var(--laranja-texto); }
+.modulo__min { font-family: var(--fonte-mono); font-size: 12.5px; color: var(--suave); white-space: nowrap; }
+@media (min-width: 860px) { .modulos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .modulo { padding: 28px 28px 12px; } }
+.extra { margin-top: 20px; display: flex; gap: 14px; align-items: center; padding: 18px 22px; border-radius: 18px; border: 1px dashed rgba(18, 20, 22, 0.3); }
+.extra svg { flex: none; color: var(--laranja-texto); }
+.extra p { color: var(--tinta-2); }
+
+/* Sem promessa: a verdade antes de entrar */
+.verdade { display: grid; gap: 0; border-top: 1px solid var(--linha); }
+.verdade > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 24px 0; border-bottom: 1px solid var(--linha); }
+.verdade__n { font-family: var(--fonte-mono); font-weight: 600; font-size: 13px; color: var(--laranja-texto); padding-top: 4px; }
+.verdade h3 { font-size: 22px; font-stretch: 108%; line-height: 1.15; }
+.verdade p { margin-top: 6px; color: var(--suave); max-width: 60ch; }
+@media (min-width: 860px) {
+  .verdade { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .verdade > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Para quem é */
+.publico { display: grid; gap: 16px; }
+.publico > div { border-radius: 18px; padding: 26px 22px; }
+.publico__sim { background: var(--tinta); color: var(--escuro-texto); }
+.publico__nao { background: var(--papel-claro); border: 1px solid var(--linha); }
+.publico h3 { font-size: 26px; font-stretch: 112%; }
+.lista-icone { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.lista-icone li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; line-height: 1.5; }
+.lista-icone svg { margin-top: 2px; }
+.publico__sim svg { color: var(--laranja); }
+.publico__nao svg { color: var(--suave); }
+.publico__nao li { color: var(--tinta-2); }
+@media (min-width: 860px) { .publico { grid-template-columns: 1fr 1fr; gap: 20px; } .publico > div { padding: 34px 32px; } }
+
+/* Quem ensina (seção escura) */
+.escuro { background: var(--tinta); color: var(--escuro-texto); border-top: 0; }
+.escuro .rotulo { color: var(--escuro-suave); }
+.escuro .rotulo b { color: var(--laranja); }
+.escuro .secao__topo p { color: var(--escuro-suave); }
+.pessoas { display: grid; gap: 16px; }
+.pessoa { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 20px; align-items: start; padding: 24px; border: 1px solid var(--escuro-linha); border-radius: 18px; }
+.pessoa__foto { position: relative; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--tinta-2); display: grid; place-items: center; }
+.pessoa__foto::before { content: attr(data-inicial); font-weight: 900; font-stretch: 125%; font-size: 34px; color: var(--laranja); }
+.pessoa__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pessoa__papel { font-family: var(--fonte-mono); font-weight: 600; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--laranja); }
+.pessoa h3 { margin-top: 6px; font-size: 30px; font-stretch: 112%; }
+.pessoa p { margin-top: 10px; color: var(--escuro-suave); }
+.pessoa__insta { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-family: var(--fonte-mono); font-weight: 500; font-size: 13.5px; color: var(--escuro-texto); text-decoration: underline; text-decoration-color: var(--escuro-linha); text-underline-offset: 4px; }
+.pessoa__insta:hover { text-decoration-color: var(--laranja); }
+.pessoa__insta svg { color: var(--laranja); }
+@media (min-width: 860px) { .pessoas { grid-template-columns: 1fr 1fr; gap: 20px; } .pessoa { padding: 30px; grid-template-columns: 104px minmax(0, 1fr); } .pessoa__foto { width: 104px; height: 104px; } }
+
+/* Oferta */
+.oferta { display: grid; gap: 28px; }
+.oferta__painel { background: var(--papel-claro); border: 2px solid var(--tinta); border-radius: 22px; padding: 28px 22px 24px; display: grid; gap: 22px; }
+.oferta__cabeca { display: grid; gap: 6px; padding-bottom: 20px; border-bottom: 1px solid var(--linha); }
+.oferta__cabeca h2 { font-size: clamp(34px, 6vw, 48px); }
+.oferta .lista-icone { margin: 0; }
+.oferta .lista-icone svg { color: var(--laranja-texto); }
+.preco { display: grid; gap: 4px; }
+.preco__de { font-size: 16px; color: var(--suave); }
+.preco__valor { font-weight: 900; font-stretch: 112%; font-size: clamp(52px, 11vw, 76px); line-height: 0.95; letter-spacing: -0.03em; }
+.preco__parcelas { font-size: 15px; color: var(--suave); }
+.oferta__seguro { margin-top: -8px; text-align: center; font-size: 13.5px; color: var(--suave); }
+.garantia { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
+.garantia svg { color: var(--laranja-texto); }
+.garantia h3 { font-size: 26px; font-stretch: 112%; }
+.garantia p { margin-top: 8px; color: var(--suave); max-width: 44ch; }
+@media (min-width: 900px) {
+  .oferta { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .oferta__painel { padding: 36px 36px 30px; }
+  .garantia { padding-top: 16px; }
+}
+
+/* Perguntas */
+.perguntas { border-top: 1px solid var(--linha); }
+.perguntas details { border-bottom: 1px solid var(--linha); }
+.perguntas summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-weight: 700; font-size: 18px; line-height: 1.3; }
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary::after { content: "+"; flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--linha); font-weight: 500; font-size: 20px; color: var(--laranja-texto); transition: transform 0.2s ease; }
+.perguntas details[open] summary::after { transform: rotate(45deg); }
+.perguntas summary:focus-visible { outline: 3px solid var(--laranja); outline-offset: 4px; border-radius: 6px; }
+.perguntas details p { padding: 0 48px 24px 0; color: var(--suave); max-width: 68ch; }
+
+/* Chamada final */
+.final { text-align: center; }
+.final .container { display: grid; gap: 24px; justify-items: center; }
+.final h2 { font-size: clamp(36px, 7vw, 64px); max-width: 16ch; }
+.final p { color: var(--suave); max-width: 48ch; font-size: 18px; }
+
+/* Rodapé */
+.rodape { padding: 36px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); font-size: 13.5px; color: var(--suave); }
+.rodape .container { display: grid; gap: 10px; }
+.rodape strong { color: var(--tinta); font-weight: 700; }
+
+/* Botão fixo no celular, depois da primeira dobra */
+.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(242, 240, 234, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--linha); transform: translateY(110%); transition: transform 0.25s ease; }
+.barra.visivel { transform: none; }
+.barra .botao { width: 100%; min-height: 52px; }
+@media (min-width: 860px) { .barra { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="container topo__linha">
+    <a class="marca" href="#" aria-label="TCR · Trabalhando com Robôs, início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#121416"/><circle cx="22" cy="29" r="6" fill="#FF5A1F"/><circle cx="42" cy="29" r="6" fill="#FF5A1F"/><rect x="20" y="42" width="24" height="4" rx="2" fill="#F2F0EA"/></svg>
+      <span class="marca__sigla">TCR</span>
+      <span class="marca__nome">Trabalhando com Robôs</span>
+    </a>
+    <a class="botao" href="#oferta">Quero entrar</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══ Primeira dobra ═══ -->
+  <section class="hero">
+    <div class="container hero__grade">
+      <div class="hero__texto">
+        <span class="rotulo">Treinamento online · 9 aulas curtas</span>
+        <h1>Aprenda a trabalhar <em>treinando robôs</em>, gravando a sua rotina.</h1>
+        <p class="hero__lead">Empresas de inteligência artificial pagam pessoas para gravar tarefas do dia a dia com o celular preso na cabeça. Você não aparece, não fala e não edita nada. No TCR você aprende onde se cadastrar, como gravar vídeos que são aprovados e como receber.</p>
+        <a class="botao botao--laranja botao--grande js-comprar" href="#oferta">Quero entrar no TCR <span class="seta" aria-hidden="true">→</span></a>
+        <span class="nota">Acesso imediato · Garantia de 7 dias</span>
+      </div>
+      <div id="midia-hero">
+        <figure class="visor">
+          <img src="/tcr/lavando-louca.jpg" width="1200" height="654" alt="Visão de cima de duas mãos lavando uma garrafa na pia, gravada por um celular preso na cabeça" fetchpriority="high">
+          <span class="visor__rec"><i></i>REC</span>
+          <span class="visor__tempo" id="visor-tempo">00:12:48</span>
+          <figcaption class="visor__legenda">Câmera na cabeça · lavando a louça</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 01 Como funciona ═══ -->
+  <section class="secao" aria-labelledby="titulo-como">
+    <div class="container">
+      <div class="secao__topo">
+        <span class="rotulo"><b>01</b>Como funciona</span>
+        <h2 id="titulo-como">Os robôs aprendem vendo gente de verdade.</h2>
+        <p>Para aprender a pegar um copo, dobrar uma roupa ou lavar a louça, um robô precisa ver pessoas fazendo isso numa casa de verdade. É por esses vídeos que as empresas pagam.</p>
+      </div>
+      <ol class="passos">
+        <li class="passo">
+          <div class="passo__foto"><img src="/tcr/dobrando-roupa.jpg" width="1200" height="654" alt="Visão de cima de mãos dobrando um lençol sobre a cama" loading="lazy"><span>em casa · dobrando a roupa</span></div>
+          <span class="passo__numero">PASSO 01</span>
+          <h3>Prenda o celular na cabeça</h3>
+          <p>Com um suporte simples, o celular grava as suas mãos de cima, do jeito que você vê.</p>
+        </li>
+        <li class="passo">
+          <div class="passo__foto"><img src="/tcr/no-trabalho.jpg" width="1200" height="654" alt="Visão de cima de uma mão arrumando produtos numa prateleira de loja" loading="lazy"><span>no trabalho · repondo a prateleira</span></div>
+          <span class="passo__numero">PASSO 02</span>
+          <h3>Faça uma tarefa normal</h3>
+          <p>Tarefas que você já faz em casa ou no trabalho, seguindo o que o aplicativo pede.</p>
+        </li>
+        <li class="passo">
+          <div class="passo__foto"><img src="/tcr/lavando-louca.jpg" width="1200" height="654" alt="Visão de cima de mãos lavando a louça na pia" loading="lazy"><span>em casa · lavando a louça</span></div>
+          <span class="passo__numero">PASSO 03</span>
+          <h3>Envie e receba</h3>
+          <p>Você manda pelo aplicativo, a empresa revisa o vídeo e paga pelas horas aprovadas.</p>
+        </li>
+      </ol>
+      <div class="destaque" role="list">
+        <span role="listitem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Você não aparece</span>
+        <span role="listitem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Não precisa falar</span>
+        <span role="listitem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Não edita nada</span>
+        <span role="listitem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kit por menos de R$ 100</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 02 O que você aprende ═══ -->
+  <section class="secao" aria-labelledby="titulo-aulas">
+    <div class="container">
+      <div class="secao__topo">
+        <span class="rotulo"><b>02</b>O que você aprende</span>
+        <h2 id="titulo-aulas">Do cadastro ao primeiro pagamento, passo a passo.</h2>
+        <p>São 9 aulas curtas, uns 50 minutos no total, em 4 módulos. Tudo mostrado na tela, para você fazer junto.</p>
+      </div>
+      <div class="modulos">
+        <article class="modulo">
+          <div class="modulo__cabeca"><h3>Começo</h3><span class="rotulo">Módulo 1</span></div>
+          <ol>
+            <li><span class="modulo__aula">01</span><span>Abertura: o que você vai aprender</span><span class="modulo__min">2 min</span></li>
+            <li><span class="modulo__aula">02</span><span>O que é esse trabalho e quanto dá para ganhar, com o pé no chão</span><span class="modulo__min">7 min</span></li>
+            <li><span class="modulo__aula">03</span><span>O kit: celular, suporte de cabeça e a câmera certa</span><span class="modulo__min">5 min</span></li>
+          </ol>
+        </article>
+        <article class="modulo">
+          <div class="modulo__cabeca"><h3>Cadastro</h3><span class="rotulo">Módulo 2</span></div>
+          <ol>
+            <li><span class="modulo__aula">04</span><span>Onde se cadastrar, de acordo com o país onde você mora, e o cadastro passo a passo</span><span class="modulo__min">7 min</span></li>
+          </ol>
+        </article>
+        <article class="modulo">
+          <div class="modulo__cabeca"><h3>Gravar certo</h3><span class="rotulo">Módulo 3</span></div>
+          <ol>
+            <li><span class="modulo__aula">05</span><span>O que não fazer para o vídeo ser aprovado e a conta não ser bloqueada</span><span class="modulo__min">9 min</span></li>
+            <li><span class="modulo__aula">06</span><span>Tipos de tarefa: em casa e no trabalho</span><span class="modulo__min">4 min</span></li>
+            <li><span class="modulo__aula">07</span><span>Como gravar: a primeira tarefa do começo ao fim</span><span class="modulo__min">6 min</span></li>
+          </ol>
+        </article>
+        <article class="modulo">
+          <div class="modulo__cabeca"><h3>Receber e seguir</h3><span class="rotulo">Módulo 4</span></div>
+          <ol>
+            <li><span class="modulo__aula">08</span><span>Como receber: revisão, pagamento e imposto</span><span class="modulo__min">5 min</span></li>
+            <li><span class="modulo__aula">09</span><span>Suporte e o próximo passo</span><span class="modulo__min">3 min</span></li>
+          </ol>
+        </article>
+      </div>
+      <div class="extra">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+        <p><strong>De brinde:</strong> o checklist em PDF para conferir tudo antes de gravar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 03 Sem promessa ═══ -->
+  <section class="secao" aria-labelledby="titulo-verdade">
+    <div class="container">
+      <div class="secao__topo">
+        <span class="rotulo"><b>03</b>Antes de você entrar</span>
+        <h2 id="titulo-verdade">Sem promessa milagrosa.</h2>
+        <p>É um trabalho de verdade, e funciona para quem segue as regras. Por isso a gente te conta como ele é desde o começo.</p>
+      </div>
+      <div class="verdade">
+        <div><span class="verdade__n">01</span><div><h3>Paga por hora de vídeo aprovado</h3><p>Todo vídeo passa por revisão, e só o aprovado é pago. Nas aulas você aprende o que faz um vídeo ser aprovado.</p></div></div>
+        <div><span class="verdade__n">02</span><div><h3>Pausa não conta</h3><p>Parou para mexer no celular ou ficou parado? Esse tempo não é pago.</p></div></div>
+        <div><span class="verdade__n">03</span><div><h3>Nem todo dia tem tarefa</h3><p>Tem dia com muita tarefa e dia sem nenhuma. Por isso você aprende a ter conta em mais de uma plataforma.</p></div></div>
+        <div><span class="verdade__n">04</span><div><h3>Os valores mudam</h3><p>Mudam toda semana, de uma plataforma para outra e de um país para outro. Na aula 2 você vê os valores do momento e faz a conta com o pé no chão. O ganho não é garantido.</p></div></div>
+        <div><span class="verdade__n">05</span><div><h3>Ninguém cobra para liberar tarefa</h3><p>Pediram dinheiro para liberar tarefa, subir de nível ou sacar? É golpe. A aula 4 te mostra como reconhecer.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 04 Para quem é ═══ -->
+  <section class="secao" aria-labelledby="titulo-publico">
+    <div class="container">
+      <div class="secao__topo">
+        <span class="rotulo"><b>04</b>Para quem é</span>
+        <h2 id="titulo-publico">Feito para quem está começando do zero.</h2>
+      </div>
+      <div class="publico">
+        <div class="publico__sim">
+          <h3>É para você se</h3>
+          <ul class="lista-icone">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Quer uma renda extra gravando tarefas que você já faz.</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Nunca fez isso e quer alguém que mostre cada passo na tela.</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mora no Brasil ou fora: tem plataforma para os dois.</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tem 18 anos ou mais e uma conta para receber no seu nome.</span></li>
+          </ul>
+        </div>
+        <div class="publico__nao">
+          <h3>Não é para você se</h3>
+          <ul class="lista-icone">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Procura dinheiro rápido e garantido.</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Quer usar VPN ou fingir que mora em outro país. Isso bloqueia a conta.</span></li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Não quer seguir as regras de privacidade de cada gravação.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 05 Quem ensina ═══ -->
+  <section class="secao escuro" aria-labelledby="titulo-quem">
+    <div class="container">
+      <div class="secao__topo">
+        <span class="rotulo"><b>05</b>Quem ensina</span>
+        <h2 id="titulo-quem">Do jeito mais simples possível.</h2>
+      </div>
+      <div class="pessoas">
+        <article class="pessoa">
+          <!-- Foto do Luigi: tcr/luigi.jpg (quadrada). Sem o arquivo, aparece a inicial. -->
+          <div class="pessoa__foto" data-inicial="L"><img src="/tcr/luigi.jpg" alt="Foto do Luigi" width="104" height="104" loading="lazy" onerror="this.remove()"></div>
+          <div>
+            <span class="pessoa__papel">Abre o treinamento</span>
+            <h3>Luigi</h3>
+            <p>O Luigi abre o TCR e te conta o que vem pela frente: por que os robôs precisam de gente de verdade e por que quem aprende agora sai na frente.</p>
+            <a class="pessoa__insta" href="https://www.instagram.com/luigi.andersen/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>@luigi.andersen</a>
+          </div>
+        </article>
+        <article class="pessoa">
+          <div class="pessoa__foto" data-inicial="C"><img src="/tcr/camila.jpg" alt="Foto da Camila" width="104" height="104" loading="lazy"></div>
+          <div>
+            <span class="pessoa__papel">Te acompanha nas aulas</span>
+            <h3>Camila</h3>
+            <p>A Camila trabalha com tecnologia há alguns anos, e o Luigi trouxe a Camila para o treinamento para mostrar cada passo na tela, do cadastro ao pagamento.</p>
+            <a class="pessoa__insta" href="https://www.instagram.com/camilachadwick/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>@camilachadwick</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Oferta ═══ -->
+  <section class="secao" id="oferta" aria-labelledby="titulo-oferta">
+    <div class="container oferta">
+      <div class="oferta__painel">
+        <div class="oferta__cabeca">
+          <span class="rotulo">Treinamento online</span>
+          <h2 id="titulo-oferta">TCR · Trabalhando com Robôs</h2>
+        </div>
+        <ul class="lista-icone">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>9 aulas curtas em 4 módulos, uns 50 minutos no total</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Do cadastro nas plataformas ao primeiro pagamento</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Checklist em PDF para conferir antes de gravar</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Assista no celular, no seu tempo</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Acesso imediato depois do pagamento</span></li>
+        </ul>
+        <div class="preco" id="preco" hidden>
+          <span class="preco__de" id="preco-de" hidden></span>
+          <span class="preco__valor" id="preco-valor"></span>
+          <span class="preco__parcelas" id="preco-parcelas" hidden></span>
+        </div>
+        <a class="botao botao--laranja botao--grande botao--cheio js-comprar" href="#oferta">Quero entrar no TCR <span class="seta" aria-hidden="true">→</span></a>
+        <p class="oferta__seguro">Pagamento seguro pela Kiwify. O acesso chega no seu e-mail.</p>
+      </div>
+      <div class="garantia">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div>
+          <h3>Garantia de 7 dias</h3>
+          <p>Assistiu e viu que não é para você? Peça o reembolso pela Kiwify em até 7 dias depois da compra e receba o seu dinheiro de volta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Perguntas ═══ -->
+  <section class="secao" aria-labelledby="titulo-perguntas">
+    <div class="container">
+      <div class="secao__topo">
+        <span class="rotulo"><b>06</b>Perguntas</span>
+        <h2 id="titulo-perguntas">Ficou alguma dúvida?</h2>
+      </div>
+      <div class="perguntas">
+        <details>
+          <summary>Eu preciso aparecer no vídeo?</summary>
+          <p>Não. O celular fica preso na cabeça e grava só as suas mãos fazendo a tarefa. Você não aparece, não fala e não edita nada.</p>
+        </details>
+        <details>
+          <summary>Qual celular eu preciso?</summary>
+          <p>Na aula 3 você vê como saber se o seu celular serve, qual suporte de cabeça comprar e como acertar a câmera. O kit custa menos de R$ 100.</p>
+        </details>
+        <details>
+          <summary>Moro fora do Brasil. Serve para mim?</summary>
+          <p>Serve. O módulo 2 mostra onde se cadastrar de acordo com o país onde você mora de verdade, incluindo plataformas para quem mora fora.</p>
+        </details>
+        <details>
+          <summary>É garantido que eu vou ganhar?</summary>
+          <p>Não. As plataformas pagam por hora de vídeo aprovado, os valores mudam e nem todo dia tem tarefa. O treinamento te ensina a seguir as regras que fazem o vídeo ser aprovado, mas o resultado depende das tarefas que aparecem para você, do lugar onde você mora e do tempo que você dedica.</p>
+        </details>
+        <details>
+          <summary>Como eu recebo o acesso?</summary>
+          <p>Logo depois do pagamento, a Kiwify manda o acesso para o seu e-mail. As aulas ficam na área de membros, e você assiste pelo celular ou pelo computador.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo eu levo para terminar?</summary>
+          <p>As 9 aulas somam uns 50 minutos. Dá para assistir tudo num dia e já fazer o cadastro junto.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Chamada final ═══ -->
+  <section class="secao final" aria-labelledby="titulo-final">
+    <div class="container">
+      <h2 id="titulo-final">Os robôs precisam aprender. Comece hoje.</h2>
+      <p>9 aulas curtas para você entrar nesse trabalho do jeito certo, sem cair em golpe e sem ter a conta bloqueada.</p>
+      <a class="botao botao--laranja botao--grande js-comprar" href="#oferta">Quero entrar no TCR <span class="seta" aria-hidden="true">→</span></a>
+      <span class="nota">Acesso imediato · Garantia de 7 dias</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p><strong>TCR · Trabalhando com Robôs</strong></p>
+    <p>Os valores pagos pelas plataformas mudam e não são garantidos. O TCR não tem vínculo com as plataformas que pagam pelas gravações.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <a class="botao botao--laranja js-comprar" href="#oferta" tabindex="-1">Quero entrar no TCR <span class="seta" aria-hidden="true">→</span></a>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  CONFIG — edite aqui
+// ═══════════════════════════════════════════════════════════════
+// kiwify:   link do checkout da Kiwify (ex.: 'https://pay.kiwify.com.br/AbCdEf1').
+//           Vazio = os botões só descem até a oferta.
+// preco:    ex.: 'R$ 97'. Vazio = não mostra preço na página (a Kiwify mostra no checkout).
+// precoDe:  preço riscado, ex.: 'R$ 197'. Vazio = não mostra.
+// parcelas: ex.: 'ou 12x de R$ 10,03'. Vazio = não mostra.
+// video:    vídeo de vendas no lugar da foto da primeira dobra: link de incorporação (embed) do
+//           YouTube, Vimeo ou Panda Video, ou um arquivo .mp4. Vazio = mostra a foto.
+// videoEmPe: true se o vídeo for vertical (9:16).
+const CONFIG = {
+  kiwify: '',
+  preco: '',
+  precoDe: '',
+  parcelas: '',
+  video: '',
+  videoEmPe: false,
+};
+
+(function () {
+  'use strict';
+
+  // Botões de compra: levam para a Kiwify com os utm_ e o src/sck de quem chegou (para saber de onde veio a venda)
+  if (CONFIG.kiwify) {
+    let destino = CONFIG.kiwify;
+    try {
+      const url = new URL(CONFIG.kiwify);
+      const aqui = new URLSearchParams(location.search);
+      for (const [chave, valor] of aqui) {
+        if (/^(utm_[a-z]+|src|sck|fbclid|gclid)$/i.test(chave) && !url.searchParams.has(chave)) url.searchParams.set(chave, valor);
+      }
+      destino = url.toString();
+    } catch (e) {}
+    document.querySelectorAll('.js-comprar').forEach((a) => { a.href = destino; a.rel = 'noopener'; });
+  }
+
+  // Preço
+  if (CONFIG.preco) {
+    document.getElementById('preco').hidden = false;
+    document.getElementById('preco-valor').textContent = CONFIG.preco;
+    if (CONFIG.precoDe) { const de = document.getElementById('preco-de'); de.hidden = false; de.innerHTML = 'De <s></s> por'; de.querySelector('s').textContent = CONFIG.precoDe; }
+    if (CONFIG.parcelas) { const p = document.getElementById('preco-parcelas'); p.hidden = false; p.textContent = CONFIG.parcelas; }
+  }
+
+  // Vídeo de vendas no lugar da foto
+  if (CONFIG.video) {
+    const caixa = document.getElementById('midia-hero');
+    const video = document.createElement('div');
+    video.className = 'video' + (CONFIG.videoEmPe ? ' video--em-pe' : '');
+    if (/\.mp4(\?|$)/i.test(CONFIG.video)) {
+      const v = document.createElement('video');
+      v.src = CONFIG.video; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+      video.appendChild(v);
+    } else {
+      const f = document.createElement('iframe');
+      f.src = CONFIG.video; f.title = 'Vídeo do TCR'; f.loading = 'lazy';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      video.appendChild(f);
+    }
+    caixa.replaceChildren(video);
+  }
+
+  // Relógio do visor: começa em 00:12:48 e anda de segundo em segundo
+  const tempo = document.getElementById('visor-tempo');
+  if (tempo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let s = 12 * 60 + 48;
+    const dois = (n) => String(n).padStart(2, '0');
+    setInterval(() => { s++; tempo.textContent = dois(Math.floor(s / 3600)) + ':' + dois(Math.floor(s / 60) % 60) + ':' + dois(s % 60); }, 1000);
+  }
+
+  // Botão fixo no celular: aparece depois da primeira dobra e some na oferta
+  const barra = document.getElementById('barra');
+  const hero = document.querySelector('.hero');
+  const oferta = document.getElementById('oferta');
+  if ('IntersectionObserver' in window && barra && hero && oferta) {
+    let passouHero = false, naOferta = false;
+    const atualizar = () => {
+      const mostrar = passouHero && !naOferta;
+      barra.classList.toggle('visivel', mostrar);
+      barra.setAttribute('aria-hidden', mostrar ? 'false' : 'true');
+      barra.querySelector('a').tabIndex = mostrar ? 0 : -1;
+    };
+    new IntersectionObserver(([e]) => { passouHero = !e.isIntersecting; atualizar(); }).observe(hero);
+    new IntersectionObserver(([e]) => { naOferta = e.isIntersecting; atualizar(); }).observe(oferta);
+  }
+})();
+</script>
+</body>
+</html>

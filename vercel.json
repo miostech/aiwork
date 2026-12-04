@@ -1,6 +1,28 @@
 {
   "redirects": [
     {
+      "source": "/:caminho((?!tcr/[a-z0-9-]+\\.(?:jpg|png|svg)).+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?trabalhandocomrobo\\.com\\.br"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:pagina(tcr|tcr/|tcr/index\\.html)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(www\\.)?trabalhandocomrobo\\.com\\.br"
+        }
+      ],
+      "destination": "https://www.trabalhandocomrobo.com.br/",
+      "permanent": false
+    },
+    {
       "source": "/oauth/authorize",
       "has": [
         {
@@ -257,6 +279,16 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?trabalhandocomrobo\\.com\\.br"
+        }
+      ],
+      "destination": "/tcr/index.html"
+    },
     {
       "source": "/.well-known/oauth-authorization-server/oauth",
       "has": [
