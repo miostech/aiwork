@@ -1,8 +1,8 @@
 {
   "issuer": "https://www.editefy.com/oauth",
   "authorization_endpoint": "https://www.editefy.com/oauth/authorize",
-  "token_endpoint": "https://khepshfqyeqncjhlctza.supabase.co/auth/v1/oauth/token",
-  "registration_endpoint": "https://khepshfqyeqncjhlctza.supabase.co/auth/v1/oauth/clients/register",
+  "token_endpoint": "https://www.editefy.com/oauth/token",
+  "registration_endpoint": "https://www.editefy.com/oauth/register",
   "response_types_supported": [
     "code"
   ],

@@ -390,6 +390,26 @@
       "destination": "/editfy/oauth-authorization-server.json"
     },
     {
+      "source": "/oauth/token",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?editefy\\.com"
+        }
+      ],
+      "destination": "https://khepshfqyeqncjhlctza.supabase.co/auth/v1/oauth/token"
+    },
+    {
+      "source": "/oauth/register",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?editefy\\.com"
+        }
+      ],
+      "destination": "https://khepshfqyeqncjhlctza.supabase.co/auth/v1/oauth/clients/register"
+    },
+    {
       "source": "/loja/:licenca/marketplace.json",
       "destination": "/api/conta?loja=catalogo&licenca=:licenca"
     },
